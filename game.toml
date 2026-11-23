@@ -1,0 +1,59 @@
+# Autofilled by tools/new_project_layout/probe_disc.py from your legal dump.
+# Review before shipping. Runtime quirks / overlay seeds still need hand work.
+
+[game]
+name = "Kagero - Deception II"
+id = "SLES-01967"
+players = 1
+exe = "disc/SLES_019.67"
+disc = "disc/Kagero - Deception II (Europe).cue"
+discs = ["disc/Kagero - Deception II (Europe).cue"]
+disc_serials = ["SLES-01967"]
+load_address = "0x80010000"
+entry_pc = "0x8008C0E8"
+text_size = "0x0016F000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Kagero - Deception II (Europe).bin"
+cue_name = "Kagero - Deception II (Europe).cue"
+boot_exe = "SLES_019.67"
+known_sizes = [420704592]
+known_md5 = [
+  "935a1b5e53154dd18481d3ae23ed01b1",
+]
+known_sha1 = [
+  "077b755e5581a394b181989b07e6bd54025c839c",
+]
+known_crc32 = [
+  "1b83fa61",
+]
+
+[recompiler]
+bios_config = "psxrecomp/bios/SCPH5552.toml"
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+openbios = false
+bios_hle = false
+window_title = "Kagero - Deception II Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "0ebbcba17e9b55346e4eb3e825b8d1fcf06709d4d5ab3a8872f97dca67038e93"

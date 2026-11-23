@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Kagero - Deception II",
+    "id": "SLES-01967",
+    "boot_exe": "SLES_019.67"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "",
+    "region": "Europe",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Kagero - Deception II (Europe).cue",
+    "bin_name": "Kagero - Deception II (Europe).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 420704592,
+      "md5": "935a1b5e53154dd18481d3ae23ed01b1",
+      "sha1": "077b755e5581a394b181989b07e6bd54025c839c",
+      "crc32": "1b83fa61"
+    },
+    "disc_fp": "0ebbcba17e9b55346e4eb3e825b8d1fcf06709d4d5ab3a8872f97dca67038e93"
+  },
+  "exe": {
+    "load_address": "0x80010000",
+    "entry_pc": "0x8008C0E8",
+    "text_size": "0x0016F000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 1616,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK — Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
